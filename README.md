@@ -62,6 +62,7 @@ food-waste-management-system/
         ├── map.js            # Leaflet map manager, route plotting, distance formula
         ├── donation.js       # Camera capture, donation submit, QR builder
         ├── request.js        # NGO emergency food request & claim engine
+
         ├── volunteer.js      # Volunteer task manager, delivery scanner, leaderboard
         ├── charts.js         # Chart.js renderers (Line, Pie, Bar)
         ├── notifications.js  # Browser notification API & Web Audio chime
@@ -75,11 +76,3 @@ food-waste-management-system/
 
 ---
 
-## 🚀 How to Run
-
-1. Open `index.html` directly in any modern Web Browser (Chrome, Edge, Firefox, Safari).
-2. Alternatively, serve using any lightweight static server:
-   ```bash
-   npx serve .
-   ```
-3. Use the **Quick Demo Login** buttons on `login.html` to test as Admin, Donor, NGO, or Volunteer.
