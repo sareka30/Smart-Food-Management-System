@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NGO Portal - FoodRescue AI</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="glass-nav">
+    <div class="container navbar">
+      <a href="index.html" class="logo">
+        <i class="fas fa-seedling"></i>
+        <span>FoodRescue<span style="color:var(--accent-emerald);">AI</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+        <li><a href="donor.html" class="nav-link">Donor</a></li>
+        <li><a href="ngo.html" class="nav-link active">NGO</a></li>
+        <li><a href="volunteer.html" class="nav-link">Volunteer</a></li>
+        <li><a href="reports.html" class="nav-link">Reports</a></li>
+        <li><a href="settings.html" class="nav-link"><i class="fas fa-cog"></i></a></li>
+      </ul>
+      <div class="flex items-center gap-2">
+        <button class="btn btn-secondary btn-icon" onclick="App.toggleTheme()"><i class="fas fa-moon"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding: 2.5rem 1.5rem;">
+    <div style="margin-bottom:2rem;">
+      <h2 style="font-size:2rem;">NGO & Food Bank Portal</h2>
+      <p style="color:var(--text-secondary);">Browse AI-Matched Surplus Food & Publish Emergency Relief Requests</p>
+    </div>
+
+    <div class="grid grid-3" style="align-items:start; margin-bottom:3rem;">
+      <!-- Emergency Food Request Card -->
+      <div class="glass-card" style="grid-column: 1 / 2;">
+        <h3 style="font-size:1.3rem; margin-bottom:1.25rem;"><i class="fas fa-bullhorn" style="color:var(--accent-rose);"></i> Emergency Food Request</h3>
+        <form id="ngo-request-form">
+          <div class="form-group">
+            <label class="form-label">Number of People to Feed</label>
+            <input type="number" id="req-people" class="form-control" placeholder="150" required value="120">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Urgency Level</label>
+            <select id="req-urgency" class="form-control">
+              <option value="Critical (Immediate)">Critical (Immediate)</option>
+              <option value="High (Within 3 Hours)">High (Within 3 Hours)</option>
+              <option value="Normal">Normal</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Drop-off Location / NGO Address</label>
+            <input type="text" id="req-location" class="form-control" placeholder="City Shelter #4, North Zone" required value="City Shelter #4, North Zone">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Special Dietary Notes</label>
+            <textarea id="req-notes" class="form-control" placeholder="e.g. Vegetarian preference for kids shelter"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">
+            <i class="fas fa-paper-plane"></i> Publish Emergency Broadcast
+          </button>
+        </form>
+      </div>
+
+      <!-- Available Food Surplus Feed -->
+      <div style="grid-column: 2 / -1;">
+        <div class="flex-between" style="margin-bottom:1.25rem;">
+          <h3 style="font-size:1.3rem;"><i class="fas fa-utensils" style="color:var(--accent-emerald);"></i> AI-Matched Surplus Food</h3>
+          <span class="badge badge-info"><i class="fas fa-sync"></i> Live Matching Active</span>
+        </div>
+        <div id="ngo-donations-grid" class="grid grid-2">
+          <!-- Loaded by JS -->
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/ai.js"></script>
+  <script src="assets/js/notifications.js"></script>
+  <script src="assets/js/voice.js"></script>
+  <script src="assets/js/request.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => RequestModule.init());
+  </script>
+</body>
+</html>

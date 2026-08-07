@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings - FoodRescue AI</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="glass-nav">
+    <div class="container navbar">
+      <a href="index.html" class="logo">
+        <i class="fas fa-seedling"></i>
+        <span>FoodRescue<span style="color:var(--accent-emerald);">AI</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+        <li><a href="donor.html" class="nav-link">Donor</a></li>
+        <li><a href="ngo.html" class="nav-link">NGO</a></li>
+        <li><a href="volunteer.html" class="nav-link">Volunteer</a></li>
+        <li><a href="reports.html" class="nav-link">Reports</a></li>
+        <li><a href="settings.html" class="nav-link active"><i class="fas fa-cog"></i></a></li>
+      </ul>
+      <div class="flex items-center gap-2">
+        <button class="btn btn-secondary btn-icon" onclick="App.toggleTheme()"><i class="fas fa-moon"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding: 2.5rem 1.5rem; max-width:800px;">
+    <div style="margin-bottom:2rem;">
+      <h2 style="font-size:2rem;">Application Settings</h2>
+      <p style="color:var(--text-secondary);">Language preferences, theme customization, and data backup & export</p>
+    </div>
+
+    <!-- Language Selector -->
+    <div class="glass-card" style="margin-bottom:1.5rem;">
+      <h3 style="font-size:1.2rem; margin-bottom:1rem;"><i class="fas fa-language" style="color:var(--accent-emerald);"></i> Language Selection</h3>
+      <div class="form-group">
+        <label class="form-label">Choose Interface Language (12 Languages Supported)</label>
+        <select id="setting-lang" class="form-control">
+          <option value="en">English (Default)</option>
+          <option value="ta">தமிழ் (Tamil)</option>
+          <option value="hi">हिन्दी (Hindi)</option>
+          <option value="kn">ಕನ್ನಡ (Kannada)</option>
+          <option value="te">తెలుగు (Telugu)</option>
+          <option value="ml">മലയാളം (Malayalam)</option>
+          <option value="mr">मराठी (Marathi)</option>
+          <option value="gu">ગુજરાતી (Gujarati)</option>
+          <option value="bn">বাংলা (Bengali)</option>
+          <option value="or">ଓଡ଼ିଆ (Odia)</option>
+          <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+          <option value="as">অসমীয়া (Assamese)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Theme & Notifications -->
+    <div class="glass-card" style="margin-bottom:1.5rem;">
+      <h3 style="font-size:1.2rem; margin-bottom:1rem;"><i class="fas fa-sliders-h" style="color:var(--accent-primary);"></i> Theme & Notifications</h3>
+      <div class="flex-between" style="padding:0.75rem 0; border-bottom:1px solid var(--border-color);">
+        <div>
+          <div style="font-weight:600;">Dark / Light Appearance</div>
+          <div style="font-size:0.8rem; color:var(--text-secondary);">Toggle high contrast dark mode styling</div>
+        </div>
+        <button class="btn btn-secondary btn-sm" onclick="App.toggleTheme()"><i class="fas fa-adjust"></i> Toggle Theme</button>
+      </div>
+      <div class="flex-between" style="padding:0.75rem 0;">
+        <div>
+          <div style="font-weight:600;">Browser Notifications API</div>
+          <div style="font-size:0.8rem; color:var(--text-secondary);">Enable push alerts for new donations and delivery requests</div>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="Notifications.requestPermission()"><i class="fas fa-bell"></i> Enable Alerts</button>
+      </div>
+    </div>
+
+    <!-- Data Import / Export Backup -->
+    <div class="glass-card">
+      <h3 style="font-size:1.2rem; margin-bottom:1rem;"><i class="fas fa-database" style="color:var(--accent-purple);"></i> Data Portability & Backup</h3>
+      <p style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:1.25rem;">
+        Export your complete local database state or download donation logs in CSV format.
+      </p>
+
+      <div class="flex gap-2" style="flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="SettingsManager.exportJSONBackup()"><i class="fas fa-file-export"></i> Export JSON Backup</button>
+        <button class="btn btn-accent" onclick="SettingsManager.exportCSV()"><i class="fas fa-file-csv"></i> Export CSV Data</button>
+        
+        <label class="btn btn-secondary" style="cursor:pointer;">
+          <i class="fas fa-file-import"></i> Import JSON Backup
+          <input type="file" id="import-json-file" accept=".json" style="display:none;" onchange="SettingsManager.importJSONBackup(this)">
+        </label>
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/ai.js"></script>
+  <script src="assets/js/notifications.js"></script>
+  <script src="assets/js/voice.js"></script>
+  <script src="assets/js/settings.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => SettingsManager.init());
+  </script>
+</body>
+</html>

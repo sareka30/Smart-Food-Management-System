@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile - FoodRescue AI</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="glass-nav">
+    <div class="container navbar">
+      <a href="index.html" class="logo">
+        <i class="fas fa-seedling"></i>
+        <span>FoodRescue<span style="color:var(--accent-emerald);">AI</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+        <li><a href="donor.html" class="nav-link">Donor</a></li>
+        <li><a href="ngo.html" class="nav-link">NGO</a></li>
+        <li><a href="volunteer.html" class="nav-link">Volunteer</a></li>
+        <li><a href="reports.html" class="nav-link">Reports</a></li>
+        <li><a href="settings.html" class="nav-link"><i class="fas fa-cog"></i></a></li>
+      </ul>
+      <div class="flex items-center gap-2">
+        <button class="btn btn-secondary btn-icon" onclick="App.toggleTheme()"><i class="fas fa-moon"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding: 2.5rem 1.5rem;">
+    <div style="margin-bottom:2rem;">
+      <h2 style="font-size:2rem;">User Profile & Achievements</h2>
+      <p style="color:var(--text-secondary);">Gamification points, unlocked badges, and sustainability credentials</p>
+    </div>
+
+    <div class="grid grid-3" style="align-items:start;">
+      <!-- Profile Card -->
+      <div class="glass-card flex-column items-center" style="text-align:center;">
+        <img id="profile-photo-img" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150" style="width:110px; height:110px; border-radius:50%; object-fit:cover; border:4px solid var(--accent-emerald); margin-bottom:1rem;" />
+        <h3 id="profile-name" style="font-size:1.4rem;">User Name</h3>
+        <p id="profile-email" style="font-size:0.85rem; color:var(--text-muted); margin-bottom:0.75rem;">user@domain.com</p>
+        <span id="profile-role" class="badge badge-success" style="margin-bottom:1.5rem;">VOLUNTEER</span>
+
+        <div style="background:var(--input-bg); width:100%; padding:1rem; border-radius:var(--radius-md);" class="flex-between">
+          <span>Reward Points:</span>
+          <span style="font-family:var(--font-heading); font-weight:800; font-size:1.5rem; color:var(--accent-emerald);" id="profile-points">620</span>
+        </div>
+
+        <button class="btn btn-accent" style="width:100%; margin-top:1.5rem;" onclick="ReportGenerator.generateVolunteerCertificate(document.getElementById('profile-name').textContent)">
+          <i class="fas fa-certificate"></i> Export Hero Certificate (PDF)
+        </button>
+      </div>
+
+      <!-- Badges Grid -->
+      <div style="grid-column: 2 / -1;">
+        <h3 style="font-size:1.3rem; margin-bottom:1.25rem;"><i class="fas fa-award" style="color:var(--accent-amber);"></i> Unlocked Badges & Level Progress</h3>
+        <div id="profile-badges-container" class="grid grid-4">
+          <!-- Loaded by JS -->
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/ai.js"></script>
+  <script src="assets/js/notifications.js"></script>
+  <script src="assets/js/voice.js"></script>
+  <script src="assets/js/report.js"></script>
+  <script src="assets/js/profile.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => ProfileModule.init());
+  </script>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FoodRescue AI - AI-Based Food Waste Management System</title>
+  <meta name="description" content="AI-Powered Food Waste Reduction & Rescue Platform connecting restaurants, NGOs, and volunteers.">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#10b981">
+
+  <!-- FontAwesome & Google Fonts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="glass-nav">
+    <div class="container navbar">
+      <a href="index.html" class="logo">
+        <i class="fas fa-seedling"></i>
+        <span>FoodRescue<span style="color:var(--accent-emerald);">AI</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link active" data-i18n="home">Home</a></li>
+        <li><a href="dashboard.html" class="nav-link" data-i18n="dashboard">Dashboard</a></li>
+        <li><a href="donor.html" class="nav-link" data-i18n="donor">Donor</a></li>
+        <li><a href="ngo.html" class="nav-link" data-i18n="ngo">NGO</a></li>
+        <li><a href="volunteer.html" class="nav-link" data-i18n="volunteer">Volunteer</a></li>
+        <li><a href="reports.html" class="nav-link" data-i18n="reports">Reports</a></li>
+        <li><a href="settings.html" class="nav-link" data-i18n="settings"><i class="fas fa-cog"></i></a></li>
+      </ul>
+      <div class="flex items-center gap-2">
+        <button class="btn btn-secondary btn-icon" onclick="App.toggleTheme()" title="Toggle Dark/Light Mode">
+          <i class="fas fa-moon"></i>
+        </button>
+        <a href="login.html" class="btn btn-primary" data-i18n="login">Login / Join</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section style="padding: 5rem 0 3rem; position:relative; overflow:hidden;">
+    <div class="container grid grid-2 items-center">
+      <div class="flex-column gap-3">
+        <span class="badge badge-success" style="width:fit-content;"><i class="fas fa-brain"></i> Powered by Artificial Intelligence</span>
+        <h1 style="font-size: 3.2rem; font-weight:800; line-height:1.1;" data-i18n="hero_title">
+          Zero Hunger, Zero Waste with AI Rescue
+        </h1>
+        <p style="font-size:1.15rem; color:var(--text-secondary);" data-i18n="hero_subtitle">
+          Connecting restaurants, hotels, hostels, and caterers with NGOs and volunteers using smart freshness prediction and optimal route algorithms.
+        </p>
+        <div class="flex gap-2" style="margin-top:1rem;">
+          <a href="donor.html" class="btn btn-primary btn-lg" data-i18n="donate_btn">
+            <i class="fas fa-hand-holding-heart"></i> Donate Surplus Food
+          </a>
+          <a href="ngo.html" class="btn btn-accent btn-lg" data-i18n="request_btn">
+            <i class="fas fa-building-ngo"></i> Request Food Support
+          </a>
+        </div>
+      </div>
+      <div class="flex-center" style="position:relative;">
+        <div class="glass-card" style="width:100%; padding:2.5rem; text-align:center; background:linear-gradient(135deg, rgba(16,185,129,0.1), rgba(37,99,235,0.1));">
+          <i class="fas fa-utensils" style="font-size:4rem; color:var(--accent-emerald); margin-bottom:1rem; animation:pulse-glow 2s infinite;"></i>
+          <h3 style="font-size:2rem; margin-bottom:0.5rem;" id="hero-live-counter">28,450 kg</h3>
+          <p style="color:var(--text-secondary); font-weight:600;" data-i18n="waste_counter">Surplus Food Rescued to Date</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Statistics Overview -->
+  <section style="padding: 2rem 0;">
+    <div class="container grid grid-4">
+      <div class="glass-card stat-card">
+        <div class="stat-icon emerald"><i class="fas fa-apple-alt"></i></div>
+        <div>
+          <div class="stat-val" id="stat-saved">14,280</div>
+          <div class="stat-label" data-i18n="food_saved">Food Saved Today (kg)</div>
+        </div>
+      </div>
+      <div class="glass-card stat-card">
+        <div class="stat-icon blue"><i class="fas fa-bowl-rice"></i></div>
+        <div>
+          <div class="stat-val" id="stat-meals">35,700</div>
+          <div class="stat-label" data-i18n="meals_distributed">Meals Distributed</div>
+        </div>
+      </div>
+      <div class="glass-card stat-card">
+        <div class="stat-icon purple"><i class="fas fa-hotel"></i></div>
+        <div>
+          <div class="stat-val">124</div>
+          <div class="stat-label" data-i18n="active_donors">Active Donors</div>
+        </div>
+      </div>
+      <div class="glass-card stat-card">
+        <div class="stat-icon amber"><i class="fas fa-hands-helping"></i></div>
+        <div>
+          <div class="stat-val">480</div>
+          <div class="stat-label" data-i18n="volunteers">Volunteers</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section style="padding: 4rem 0;">
+    <div class="container">
+      <div style="text-align:center; max-width:700px; margin:0 auto 3rem;">
+        <h2 style="font-size:2.2rem; margin-bottom:0.75rem;">How FoodRescue AI Works</h2>
+        <p style="color:var(--text-secondary);">End-to-end intelligent workflow from post to delivery</p>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="glass-card flex-column gap-2" style="text-align:center;">
+          <div style="width:60px; height:60px; border-radius:50%; background:var(--accent-emerald-light); color:var(--accent-emerald); margin:0 auto;" class="flex-center">
+            <i class="fas fa-camera" style="font-size:1.5rem;"></i>
+          </div>
+          <h3>1. Post & AI Scan</h3>
+          <p style="font-size:0.9rem; color:var(--text-secondary);">
+            Donors snap a photo and input food specs. AI calculates freshness score, shelf-life, and generates a QR code tag.
+          </p>
+        </div>
+        <div class="glass-card flex-column gap-2" style="text-align:center;">
+          <div style="width:60px; height:60px; border-radius:50%; background:var(--accent-primary-light); color:var(--accent-primary); margin:0 auto;" class="flex-center">
+            <i class="fas fa-network-wired" style="font-size:1.5rem;"></i>
+          </div>
+          <h3>2. Smart Match</h3>
+          <p style="font-size:0.9rem; color:var(--text-secondary);">
+            AI matching algorithm connects surplus food with nearby NGOs based on distance, capacity, urgency, and volunteer proximity.
+          </p>
+        </div>
+        <div class="glass-card flex-column gap-2" style="text-align:center;">
+          <div style="width:60px; height:60px; border-radius:50%; background:rgba(139, 92, 246, 0.15); color:var(--accent-purple); margin:0 auto;" class="flex-center">
+            <i class="fas fa-truck-ramp-box" style="font-size:1.5rem;"></i>
+          </div>
+          <h3>3. QR Verified Delivery</h3>
+          <p style="font-size:0.9rem; color:var(--text-secondary);">
+            Volunteers follow turn-by-turn Leaflet routes, scan QR tags on pickup & drop-off, and earn gamification reward points.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Accordion -->
+  <section style="padding: 3rem 0;">
+    <div class="container" style="max-width:800px;">
+      <h2 style="text-align:center; margin-bottom:2rem;">Frequently Asked Questions</h2>
+      <div class="glass-card flex-column gap-3">
+        <div>
+          <h4 style="font-size:1.1rem; color:var(--accent-emerald);"><i class="fas fa-question-circle"></i> How does the AI Freshness Score work?</h4>
+          <p style="font-size:0.9rem; color:var(--text-secondary); margin-top:0.25rem;">
+            Our algorithm evaluates food category, cooking timestamp, thermal storage status, and packaging type to predict shelf-life and risk index.
+          </p>
+        </div>
+        <div>
+          <h4 style="font-size:1.1rem; color:var(--accent-emerald);"><i class="fas fa-question-circle"></i> Is the system fully offline-capable?</h4>
+          <p style="font-size:0.9rem; color:var(--text-secondary); margin-top:0.25rem;">
+            Yes! Built as a Progressive Web App (PWA) with Service Worker and IndexedDB, data persists offline and syncs seamlessly.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <div class="logo" style="margin-bottom:1rem;">
+          <i class="fas fa-seedling"></i>
+          <span>FoodRescue<span style="color:var(--accent-emerald);">AI</span></span>
+        </div>
+        <p style="font-size:0.85rem; color:var(--text-secondary);">
+          Eliminating hunger & food waste through artificial intelligence and community collaboration.
+        </p>
+      </div>
+      <div>
+        <h4 style="margin-bottom:1rem;">Navigation</h4>
+        <div class="flex-column gap-1" style="font-size:0.9rem;">
+          <a href="dashboard.html">Dashboard</a>
+          <a href="donor.html">Donor Portal</a>
+          <a href="ngo.html">NGO Portal</a>
+        </div>
+      </div>
+      <div>
+        <h4 style="margin-bottom:1rem;">Roles</h4>
+        <div class="flex-column gap-1" style="font-size:0.9rem;">
+          <a href="volunteer.html">Volunteer Portal</a>
+          <a href="admin.html">Admin Panel</a>
+          <a href="reports.html">PDF Reports</a>
+        </div>
+      </div>
+      <div>
+        <h4 style="margin-bottom:1rem;">System</h4>
+        <div class="flex-column gap-1" style="font-size:0.9rem;">
+          <a href="settings.html">Settings & Languages</a>
+          <a href="profile.html">My Profile</a>
+        </div>
+      </div>
+    </div>
+    <div class="container" style="text-align:center; padding-top:2rem; border-top:1px solid var(--border-color); font-size:0.85rem; color:var(--text-muted);">
+      &copy; 2026 AI-Based Food Waste Management System. Pure Vanilla HTML/CSS/JS.
+    </div>
+  </footer>
+
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/ai.js"></script>
+  <script src="assets/js/notifications.js"></script>
+  <script src="assets/js/voice.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

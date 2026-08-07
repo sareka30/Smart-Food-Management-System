@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Donor Portal - FoodRescue AI</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="glass-nav">
+    <div class="container navbar">
+      <a href="index.html" class="logo">
+        <i class="fas fa-seedling"></i>
+        <span>FoodRescue<span style="color:var(--accent-emerald);">AI</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+        <li><a href="donor.html" class="nav-link active">Donor</a></li>
+        <li><a href="ngo.html" class="nav-link">NGO</a></li>
+        <li><a href="volunteer.html" class="nav-link">Volunteer</a></li>
+        <li><a href="reports.html" class="nav-link">Reports</a></li>
+        <li><a href="settings.html" class="nav-link"><i class="fas fa-cog"></i></a></li>
+      </ul>
+      <div class="flex items-center gap-2">
+        <button class="btn btn-secondary btn-icon" onclick="App.toggleTheme()"><i class="fas fa-moon"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding: 2.5rem 1.5rem;">
+    <div style="margin-bottom:2rem;">
+      <h2 style="font-size:2rem;">Food Donor Portal</h2>
+      <p style="color:var(--text-secondary);">Submit surplus food items with AI Freshness Analysis & QR Code Generation</p>
+    </div>
+
+    <div class="grid grid-2" style="align-items:start; margin-bottom:3rem;">
+      <!-- Submission Form -->
+      <div class="glass-card">
+        <h3 style="font-size:1.3rem; margin-bottom:1.5rem;"><i class="fas fa-plus-circle" style="color:var(--accent-emerald);"></i> Add Food Donation</h3>
+        
+        <form id="donation-form">
+          <div class="form-group">
+            <label class="form-label">Food Item Name</label>
+            <input type="text" id="food-name" class="form-control" placeholder="e.g. Paneer Butter Masala & Naan" required value="Biryani & Vegetable Curry">
+          </div>
+
+          <div class="grid grid-2">
+            <div class="form-group">
+              <label class="form-label">Category</label>
+              <select id="food-category" class="form-control">
+                <option value="Cooked Meals">Cooked Meals</option>
+                <option value="Buffet Surplus">Buffet Surplus</option>
+                <option value="Bakery & Desserts">Bakery & Desserts</option>
+                <option value="Packaged Food">Packaged Food</option>
+                <option value="Fruits & Vegetables">Fruits & Vegetables</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Dietary Type</label>
+              <select id="food-type" class="form-control">
+                <option value="Veg">Pure Veg</option>
+                <option value="Non-Veg">Non-Veg</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-2">
+            <div class="form-group">
+              <label class="form-label">Quantity (Meals Served)</label>
+              <input type="number" id="food-qty" class="form-control" placeholder="50" required value="40">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Approx Weight (kg)</label>
+              <input type="number" id="food-weight" class="form-control" step="0.5" placeholder="16.0" required value="16.0">
+            </div>
+          </div>
+
+          <div class="grid grid-2">
+            <div class="form-group">
+              <label class="form-label">Cooking Time</label>
+              <input type="datetime-local" id="cooking-time" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Storage Thermal Temp</label>
+              <select id="storage-temp" class="form-control">
+                <option value="Hot (> 60°C)">Hot (> 60°C)</option>
+                <option value="Ambient Room Temp">Ambient Room Temp</option>
+                <option value="Refrigerated (< 5°C)">Refrigerated (< 5°C)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Packaging Type</label>
+            <select id="packaging-type" class="form-control">
+              <option value="Sealed Container">Sealed Container</option>
+              <option value="Vacuum Packed">Vacuum Packed</option>
+              <option value="Loose / Open">Loose / Open</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Pickup Address / GPS</label>
+            <input type="text" id="pickup-address" class="form-control" placeholder="124 MG Road, City Center" value="124 MG Road, City Center">
+          </div>
+
+          <!-- HTML5 Camera Stream Section -->
+          <div class="form-group">
+            <label class="form-label"><i class="fas fa-camera"></i> HTML5 Camera Photo Snapshot</label>
+            <div class="flex gap-2" style="margin-bottom:0.75rem;">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="DonationModule.startCamera()"><i class="fas fa-video"></i> Start Camera</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="DonationModule.captureSnapshot()"><i class="fas fa-camera"></i> Take Snapshot</button>
+            </div>
+
+            <div id="camera-container" style="display:none; text-align:center; background:#000; border-radius:var(--radius-sm); padding:0.5rem;">
+              <video id="camera-video" style="width:100%; max-height:240px; border-radius:var(--radius-sm);" autoplay playsinline></video>
+              <canvas id="camera-canvas" style="display:none;"></canvas>
+            </div>
+            <img id="photo-preview" style="display:none; width:100%; max-height:200px; object-fit:cover; border-radius:var(--radius-sm); margin-top:0.75rem;" />
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg" style="width:100%; margin-top:1rem;">
+            <i class="fas fa-magic"></i> Submit with AI Freshness Analysis
+          </button>
+        </form>
+      </div>
+
+      <!-- AI Realtime Analysis & QR Code Preview Card -->
+      <div class="flex-column gap-3">
+        <div class="glass-card flex-column gap-2" style="background:linear-gradient(135deg, rgba(16,185,129,0.08), rgba(37,99,235,0.08));">
+          <h3 style="font-size:1.3rem;"><i class="fas fa-brain" style="color:var(--accent-emerald);"></i> AI Quality & Freshness Engine</h3>
+          <p style="font-size:0.85rem; color:var(--text-secondary);">Real-time predictive simulation results will be generated automatically upon submission.</p>
+
+          <div style="background:var(--bg-secondary); padding:1.25rem; border-radius:var(--radius-md); border:1px solid var(--border-color);" class="flex-column gap-2">
+            <div class="flex-between">
+              <span>Freshness Score:</span>
+              <span style="font-family:var(--font-heading); font-weight:800; font-size:1.4rem; color:var(--accent-emerald);">94%</span>
+            </div>
+            <div class="flex-between">
+              <span>Remaining Shelf Life:</span>
+              <span style="font-weight:700;">5.5 Hours</span>
+            </div>
+            <div class="flex-between">
+              <span>AI Priority Determination:</span>
+              <span class="badge badge-success">High Priority</span>
+            </div>
+            <div class="flex-between">
+              <span>Carbon CO₂ Offset:</span>
+              <span style="font-weight:700; color:var(--accent-teal);">40.0 kg CO₂</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Generated QR Code Display -->
+        <div class="glass-card flex-column gap-2 items-center" style="text-align:center;">
+          <h4 style="font-size:1.1rem;"><i class="fas fa-qrcode" style="color:var(--accent-emerald);"></i> Generated QR Tag</h4>
+          <p style="font-size:0.8rem; color:var(--text-muted);">Print or display this QR tag for volunteer scanning</p>
+          <div id="qr-canvas-container" class="flex-center" style="min-height:160px;">
+            <i class="fas fa-qrcode" style="font-size:6rem; color:var(--text-muted); opacity:0.3;"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active Donations List -->
+    <div>
+      <h3 style="font-size:1.5rem; margin-bottom:1.5rem;"><i class="fas fa-list" style="color:var(--accent-primary);"></i> Active Food Donations</h3>
+      <div id="donations-list-container" class="grid grid-3">
+        <!-- Loaded by JS -->
+      </div>
+    </div>
+  </main>
+
+  <!-- QR Code Modal -->
+  <div class="modal-backdrop" id="qr-modal">
+    <div class="modal-box" id="qr-modal-body">
+      <!-- Loaded dynamically -->
+    </div>
+  </div>
+
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/ai.js"></script>
+  <script src="assets/js/notifications.js"></script>
+  <script src="assets/js/voice.js"></script>
+  <script src="assets/js/donation.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Set default cooking time to 1 hour ago
+      const now = new Date();
+      now.setHours(now.getHours() - 1);
+      const isoLocal = new Date(now.getTime() - (now.getTimezoneOffset() * 60000)).toISOString().slice(0, 16);
+      document.getElementById('cooking-time').value = isoLocal;
+
+      DonationModule.init();
+    });
+  </script>
+</body>
+</html>

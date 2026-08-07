@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Real-Time Operations Dashboard - FoodRescue AI</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="glass-nav">
+    <div class="container navbar">
+      <a href="index.html" class="logo">
+        <i class="fas fa-seedling"></i>
+        <span>FoodRescue<span style="color:var(--accent-emerald);">AI</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="dashboard.html" class="nav-link active">Dashboard</a></li>
+        <li><a href="donor.html" class="nav-link">Donor</a></li>
+        <li><a href="ngo.html" class="nav-link">NGO</a></li>
+        <li><a href="volunteer.html" class="nav-link">Volunteer</a></li>
+        <li><a href="reports.html" class="nav-link">Reports</a></li>
+        <li><a href="settings.html" class="nav-link"><i class="fas fa-cog"></i></a></li>
+      </ul>
+      <div class="flex items-center gap-2">
+        <button class="btn btn-secondary btn-icon" onclick="App.toggleTheme()" title="Toggle Theme"><i class="fas fa-moon"></i></button>
+        <div id="user-nav-profile" class="flex items-center gap-2">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding: 2.5rem 1.5rem;">
+    <!-- Welcome Header -->
+    <div class="glass-card flex-between" style="margin-bottom:2rem; padding:1.5rem 2rem;">
+      <div>
+        <h2 style="font-size:1.8rem;" id="welcome-user-title">Welcome back, User!</h2>
+        <p style="color:var(--text-secondary); font-size:0.9rem;">Real-time AI Food Rescue & Waste Analytics Overview</p>
+      </div>
+      <div class="flex gap-2">
+        <a href="donor.html" class="btn btn-primary"><i class="fas fa-plus-circle"></i> Donate Food</a>
+        <button class="btn btn-secondary" onclick="Auth.logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+      </div>
+    </div>
+
+    <!-- Animated Metric Cards -->
+    <div class="grid grid-4" style="margin-bottom:2rem;">
+      <div class="glass-card stat-card">
+        <div class="stat-icon emerald"><i class="fas fa-box-open"></i></div>
+        <div>
+          <div class="stat-val" id="dash-donations">48</div>
+          <div class="stat-label">Today's Donations</div>
+        </div>
+      </div>
+      <div class="glass-card stat-card">
+        <div class="stat-icon blue"><i class="fas fa-weight-hanging"></i></div>
+        <div>
+          <div class="stat-val" id="dash-weight">1,240 kg</div>
+          <div class="stat-label">Waste Saved</div>
+        </div>
+      </div>
+      <div class="glass-card stat-card">
+        <div class="stat-icon purple"><i class="fas fa-truck-moving"></i></div>
+        <div>
+          <div class="stat-val" id="dash-delivered">3,100</div>
+          <div class="stat-label">Meals Delivered</div>
+        </div>
+      </div>
+      <div class="glass-card stat-card">
+        <div class="stat-icon amber"><i class="fas fa-leaf"></i></div>
+        <div>
+          <div class="stat-val" id="dash-co2">3,100 kg</div>
+          <div class="stat-label">CO₂ Saved</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Environmental & Financial Impact Grid -->
+    <div class="grid grid-3" style="margin-bottom:2.5rem;">
+      <div class="glass-card flex-between" style="padding:1.25rem;">
+        <div>
+          <div style="font-size:0.85rem; color:var(--text-muted);">Water Saved</div>
+          <div style="font-size:1.5rem; font-weight:800; color:var(--accent-primary);" id="dash-water">1,240,000 L</div>
+        </div>
+        <i class="fas fa-tint" style="font-size:2rem; color:var(--accent-primary); opacity:0.3;"></i>
+      </div>
+      <div class="glass-card flex-between" style="padding:1.25rem;">
+        <div>
+          <div style="font-size:0.85rem; color:var(--text-muted);">Money Saved</div>
+          <div style="font-size:1.5rem; font-weight:800; color:var(--accent-amber);" id="dash-money">₹ 310,000</div>
+        </div>
+        <i class="fas fa-rupee-sign" style="font-size:2rem; color:var(--accent-amber); opacity:0.3;"></i>
+      </div>
+      <div class="glass-card flex-between" style="padding:1.25rem;">
+        <div>
+          <div style="font-size:0.85rem; color:var(--text-muted);">AI Match Rate</div>
+          <div style="font-size:1.5rem; font-weight:800; color:var(--accent-emerald);">98.4%</div>
+        </div>
+        <i class="fas fa-brain" style="font-size:2rem; color:var(--accent-emerald); opacity:0.3;"></i>
+      </div>
+    </div>
+
+    <!-- Charts Row -->
+    <div class="grid grid-2" style="margin-bottom:2.5rem;">
+      <div class="glass-card">
+        <h3 style="font-size:1.2rem; margin-bottom:1.5rem;"><i class="fas fa-chart-line" style="color:var(--accent-emerald);"></i> Monthly Waste Reduction Trends</h3>
+        <canvas id="chart-trends" height="220"></canvas>
+      </div>
+      <div class="glass-card">
+        <h3 style="font-size:1.2rem; margin-bottom:1.5rem;"><i class="fas fa-chart-pie" style="color:var(--accent-primary);"></i> Surplus Food Categories Breakdown</h3>
+        <canvas id="chart-categories" height="220"></canvas>
+      </div>
+    </div>
+
+    <!-- Impact Chart & Live Activity Feed -->
+    <div class="grid grid-2">
+      <div class="glass-card">
+        <h3 style="font-size:1.2rem; margin-bottom:1.5rem;"><i class="fas fa-chart-bar" style="color:var(--accent-amber);"></i> Environmental Impact Breakdown</h3>
+        <canvas id="chart-impact" height="220"></canvas>
+      </div>
+      <div class="glass-card">
+        <h3 style="font-size:1.2rem; margin-bottom:1.5rem;"><i class="fas fa-rss" style="color:var(--accent-rose);"></i> Live AI Rescue Stream</h3>
+        <div id="live-feed-container" class="flex-column gap-2" style="max-height:280px; overflow-y:auto;">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/ai.js"></script>
+  <script src="assets/js/notifications.js"></script>
+  <script src="assets/js/voice.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const user = Auth.requireAuth();
+      if (user) {
+        document.getElementById('welcome-user-title').textContent = `Welcome back, ${user.name}!`;
+        const profileEl = document.getElementById('user-nav-profile');
+        profileEl.innerHTML = `
+          <a href="profile.html" class="flex items-center gap-1" style="color:var(--text-primary); font-weight:600;">
+            <img src="${user.photo || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150'}" style="width:36px; height:36px; border-radius:50%; object-fit:cover;" />
+            <span>${user.name}</span>
+          </a>
+        `;
+      }
+
+      // Render Charts
+      ChartEngine.renderTrendsChart();
+      ChartEngine.renderCategoryChart();
+      ChartEngine.renderImpactChart();
+
+      // Populate Live Stream Feed
+      const feed = [
+        { title: 'Paneer Butter Masala rescued', donor: 'Grand Palace Hotel', time: '2 mins ago', icon: 'fa-check-circle', color: '#10b981' },
+        { title: 'AI matched NGO Annadanam for 80 meals', donor: 'AI Matcher', time: '14 mins ago', icon: 'fa-brain', color: '#8b5cf6' },
+        { title: 'Delivery route plotted for Volunteer Rahul', donor: 'Leaflet GPS', time: '35 mins ago', icon: 'fa-map-marked-alt', color: '#2563eb' }
+      ];
+
+      document.getElementById('live-feed-container').innerHTML = feed.map(item => `
+        <div style="padding:0.75rem; background:var(--input-bg); border-radius:var(--radius-sm);" class="flex-between">
+          <div class="flex items-center gap-2">
+            <i class="fas ${item.icon}" style="color:${item.color}; font-size:1.2rem;"></i>
+            <div>
+              <div style="font-size:0.9rem; font-weight:600;">${item.title}</div>
+              <div style="font-size:0.75rem; color:var(--text-muted);">${item.donor}</div>
+            </div>
+          </div>
+          <span style="font-size:0.75rem; color:var(--text-secondary);">${item.time}</span>
+        </div>
+      `).join('');
+    });
+  </script>
+</body>
+</html>

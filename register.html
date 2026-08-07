@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - FoodRescue AI</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body style="min-height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center; background:linear-gradient(135deg, var(--bg-primary) 0%, rgba(37,99,235,0.1) 100%); padding:3rem 1rem;">
+
+  <div style="margin-bottom:2rem; text-align:center;">
+    <a href="index.html" class="logo" style="font-size:2rem; justify-content:center;">
+      <i class="fas fa-seedling"></i>
+      <span>FoodRescue<span style="color:var(--accent-emerald);">AI</span></span>
+    </a>
+  </div>
+
+  <div class="glass-card" style="width:100%; max-width:550px; padding:2.5rem;">
+    <h2 style="font-size:1.8rem; margin-bottom:0.5rem; text-align:center;">Create Your Account</h2>
+    <p style="color:var(--text-secondary); text-align:center; font-size:0.9rem; margin-bottom:1.5rem;">Join the movement to eliminate food waste</p>
+
+    <form id="register-form">
+      <div class="grid grid-2">
+        <div class="form-group">
+          <label class="form-label">Full Name / Org Name</label>
+          <input type="text" id="reg-name" class="form-control" placeholder="e.g. Green Valley Hotel" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" id="reg-email" class="form-control" placeholder="name@domain.com" required>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="form-group">
+          <label class="form-label">Role</label>
+          <select id="reg-role" class="form-control">
+            <option value="donor">Food Donor</option>
+            <option value="ngo">NGO / Food Bank</option>
+            <option value="volunteer">Volunteer</option>
+            <option value="receiver">Food Receiver</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone Number</label>
+          <input type="tel" id="reg-phone" class="form-control" placeholder="+91 98765 43210" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Address / Location</label>
+        <input type="text" id="reg-address" class="form-control" placeholder="City, Street, Landmark" required>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" id="reg-password" class="form-control" placeholder="••••••••" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Confirm Password</label>
+          <input type="password" id="reg-confirm" class="form-control" placeholder="••••••••" required>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="width:100%; margin-top:1rem;">
+        <i class="fas fa-user-plus"></i> Complete Registration
+      </button>
+    </form>
+
+    <div style="text-align:center; margin-top:1.5rem; font-size:0.9rem; color:var(--text-secondary);">
+      Already registered? <a href="login.html" style="font-weight:700; color:var(--accent-emerald);">Login Here</a>
+    </div>
+  </div>
+
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/notifications.js"></script>
+  <script src="assets/js/voice.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    document.getElementById('register-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('reg-name').value;
+      const email = document.getElementById('reg-email').value;
+      const role = document.getElementById('reg-role').value;
+      const phone = document.getElementById('reg-phone').value;
+      const address = document.getElementById('reg-address').value;
+      const pass = document.getElementById('reg-password').value;
+      const confirm = document.getElementById('reg-confirm').value;
+
+      if (pass !== confirm) {
+        App.showToast('Passwords do not match.', 'error');
+        return;
+      }
+
+      const res = await Auth.register({ name, email, role, phone, address });
+      if (res.success) {
+        App.showToast('Registration Successful! Redirecting...', 'success');
+        setTimeout(() => window.location.href = 'dashboard.html', 800);
+      } else {
+        App.showToast(res.message, 'error');
+      }
+    });
+  </script>
+</body>
+</html>
