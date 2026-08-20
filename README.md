@@ -73,6 +73,8 @@ food-waste-management-system/
         ├── admin.js          # Admin user approval & system audit logs
         └── utils.js          # Helpers, Haversine formula, 12-language translations
 ```
+DEmo video is Available
+https://streamable.com/55bikl
 
 ---
 
